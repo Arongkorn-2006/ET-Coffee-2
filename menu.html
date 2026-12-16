@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เมนูทั้งหมด | Our Full Menu</title>
+  <!-- ฟอนต์ภาษาไทยสวยๆ จาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- เชื่อมต่อไฟล์ CSS -->
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+  <!-- ส่วนหัว (Navbar) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก</a>
+      <h1 class="brand-title">ALL MENU</h1>
+      <button class="cart-toggle-btn" id="openCartBtn">
+        🛒 รถเข็น <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ส่วนแบนเนอร์และตัวกรองหมวดหมู่ -->
+  <section class="menu-header">
+    <div class="container">
+      <h2>รายการเมนูทั้งหมด</h2>
+      <p>เลือกเครื่องดื่มและเบเกอรี่ที่คุณชื่นชอบ พร้อมเสิร์ฟความสดชื่นทุกวัน</p>
+
+      <!-- ปุ่มเลือกหมวดหมู่ -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="all">ทั้งหมด</button>
+        <button class="tab-btn" data-category="Coffee">Coffee</button>
+        <button class="tab-btn" data-category="Cocoa">Cocoa</button>
+        <button class="tab-btn" data-category="Tea">Tea</button>
+        <button class="tab-btn" data-category="Bakery">Bakery</button>
+        <button class="tab-btn" data-category="Energy Boosters">Energy Boosters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- พื้นที่แสดงรายการเมนู (Render ด้วย JavaScript) -->
+  <main class="container menu-container" id="menuContainer">
+    <!-- รายการเมนูจะถูกสร้างขึ้นที่นี่ -->
+  </main>
+
+  <!-- แถบรถเข็นสินค้าด้านข้าง (Cart Drawer) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>🛒 รถเข็นของคุณ</h3>
+      <button class="close-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">ยังไม่มีสินค้าในรถเข็น</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>ยอดรวมทั้งหมด:</span>
+        <span id="cartTotalPrice">฿0</span>
+      </div>
+      <button class="btn-checkout" id="checkoutCartBtn">ยืนยันการสั่งซื้อทั้งหมด</button>
+    </div>
+  </aside>
+
+  <!-- หน้าต่างแจ้งเตือนเมื่อกดปุ่ม "สั่งซื้อ" หรือ "ยืนยัน" (Order Modal) -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-icon">✅</div>
+      <h3 id="modalTitle">ยืนยันคำสั่งซื้อ</h3>
+      <p id="modalMessage">รายละเอียดคำสั่งซื้อ</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeModalBtn">ยกเลิก</button>
+        <button class="btn-confirm" id="confirmOrderBtn">ยืนยันสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- แจ้งเตือนเล็กๆ มุมขวาล่าง (Toast) -->
+  <div class="toast" id="toast">เพิ่มลงรถเข็นแล้ว!</div>
+
+  <!-- เชื่อมต่อไฟล์ JavaScript -->
+  <script src="js/menu.js"></script>
+</body>
+</html>
