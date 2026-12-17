@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ET Coffee | Minimalist Café & Ordering</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+  <!-- Minimalist White Navbar -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light fixed-top et-navbar">
+      <div class="container">
+        <a href="/index.html#home" class="navbar-brand d-flex align-items-center gap-2">
+          <span class="brand-emblem" aria-hidden="true">
+            <i class="fa-solid fa-mug-hot"></i>
+          </span>
+          <span class="logo-text mb-0">ET COFFEE</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-2 ms-auto ms-lg-3">
+          <button type="button" class="et-cart-btn" data-open-cart aria-label="เปิดตะกร้าสินค้า">
+            <i class="fa-solid fa-basket-shopping text-gold"></i>
+            <span class="d-none d-sm-inline">ตะกร้า</span>
+            <span class="et-cart-badge" data-cart-count>0</span>
+          </button>
+
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-controls="mobileNavDrawer" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="offcanvas offcanvas-end et-offcanvas order-lg-1" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
+          <div class="offcanvas-header border-bottom border-cream">
+            <h5 class="offcanvas-title logo-text d-flex align-items-center gap-2" id="mobileNavDrawerLabel">
+              <i class="fa-solid fa-mug-hot text-gold"></i>
+              ET COFFEE
+            </h5>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body align-items-lg-center justify-content-lg-between">
+            <ul class="navbar-nav align-items-lg-center gap-lg-1 mx-lg-auto">
+              <li class="nav-item">
+                <a href="#home" class="nav-link active">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="#about" class="nav-link">About</a>
+              </li>
+              <li class="nav-item">
+                <a href="/menu.html" class="nav-link">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+              </li>
+              <li class="nav-item">
+                <a href="#gallery" class="nav-link">Gallery</a>
+              </li>
+              <li class="nav-item">
+                <a href="#contact" class="nav-link">Contact</a>
+              </li>
+              <li class="nav-item d-none" id="navOrdersLink">
+                <a href="/orders.html" class="nav-link">คำสั่งซื้อของฉัน</a>
+              </li>
+              <li class="nav-item d-none" id="navAdminLink">
+                <a href="/admin.html" class="nav-link nav-admin-link">Admin</a>
+              </li>
+            </ul>
+            <div id="navAuthSlot" class="mt-3 mt-lg-0"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center" id="home">
+      <div class="container">
+        <div class="row align-items-center gy-5 gx-lg-5 flex-column-reverse flex-lg-row">
+          <div class="col-lg-6 hero-details text-center text-lg-start">
+            <h1 class="title">Coffee With Passion</h1>
+            <h2 class="subtitle">พักสักนิดกับกาแฟที่ใช่</h2>
+            <p class="description mx-auto mx-lg-0">
+              แวะมาที่ ET Coffee ช่วยปลดล็อกทุกข้อจำกัดของคนนอนน้อยพร้อมบวกทุกโปรเจกต์
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+              <a href="/menu.html" class="btn-gold">
+                <i class="fa-solid fa-mug-saucer"></i> Order Now
+              </a>
+              <a href="#contact" class="btn-outline-espresso">
+                Contact Us
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6 d-flex justify-content-center">
+            <div class="hero-image-wrapper">
+              <div class="hero-image-frame">
+                <img src="menu-image/Coffee-Logo.jpeg" alt="ET Coffee espresso cup" class="hero-image img-fluid">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="row align-items-center gy-5 gx-lg-5 flex-column-reverse flex-lg-row">
+          <div class="col-lg-5 d-flex justify-content-center">
+            <div class="about-image-wrapper">
+              <img src="images/about-barista.jpg" alt="ET Coffee barista preparing espresso" class="about-image img-fluid">
+            </div>
+          </div>
+
+          <div class="col-lg-7 about-details text-center text-lg-start">
+            <h2 class="section-title text-center text-lg-start">About Us</h2>
+            <div class="about-card">
+              <p class="text mb-4">
+                ทีมงานของเราประกอบไปด้วยอดีตเด็กวิศวะและสายเทคที่เคยผ่านจุดนั้นมาแล้ว เราจึงเข้าใจหัวอกคนอดนอนและคนที่โค้ดพังตอนตีสามเป็นอย่างดี
+                เราใส่ใจในทุกรายละเอียด ตั้งแต่การเลือกเมล็ดกาแฟไปจนถึงอุณหภูมิแอร์ในร้าน ทีมงานของเราไม่ใช่แค่บาริสต้าเพราะทุกคนพร้อมดูแลระบบร่างกาย
+                และสมองของคุณเป็นอย่างดี เรามีบริการ "Tech Support" ที่ช่วยคุณหาจุดเสียบปลั๊กหรือช่วยต่อสายแลนเพื่อให้คุณทำงานต่อได้ยาวๆ ไม่มีสะดุด
+                เป้าหมายสูงสุดของพวกเราไม่ใช่แค่การชงกาแฟแต่คือการเป็นพาร์ทเนอร์ที่ช่วยผลักดันคุณให้ผ่านพ้นทุกเดดไลน์ไปได้อย่างสวยงาม
+              </p>
+              <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                <a href="#contact" class="social-link" aria-label="Facebook">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#contact" class="social-link" aria-label="Instagram">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#contact" class="social-link" aria-label="X Twitter">
+                  <i class="fa-brands fa-x-twitter"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-2">Our Menu</h2>
+          <p class="text-espresso-muted mb-0">เลือกหมวดหมู่ที่ต้องการ หรือกดดูเมนูทั้งหมดเพื่อหยิบใส่ตะกร้าได้ทันที</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+          <div class="col">
+            <article class="card h-100 menu-card">
+              <div class="menu-image-stage">
+                <img src="menu-image/Espresso-1.jpeg" alt="Iced specialty coffee latte" class="menu-image">
+              </div>
+              <div class="card-body d-flex flex-column text-center px-4 pb-4 pt-3">
+                <h3 class="name card-title">Coffee</h3>
+                <p class="text card-text flex-grow-1">ใช้กาแฟพรีเมียมสเปคเทพ สกัดมาเข้ม ช่วยอัปเกรดระบบให้พร้อมรัน</p>
+                <a href="/menu.html?category=Coffee" class="btn-gold mt-3 align-self-center">
+                  ดูเมนูกาแฟ
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card h-100 menu-card">
+              <div class="menu-image-stage">
+                <img src="menu-image/Cacoa-1.jpeg" alt="Rich iced chocolate drink" class="menu-image">
+              </div>
+              <div class="card-body d-flex flex-column text-center px-4 pb-4 pt-3">
+                <h3 class="name card-title">Cocoa &amp; Chocolate</h3>
+                <p class="text card-text flex-grow-1">ใช้โกโก้พรีเมียมช่วยซัพพอร์ตหัวใจในวันที่โค้ดพัง</p>
+                <a href="/menu.html?category=Cocoa" class="btn-gold mt-3 align-self-center">
+                  ดูเมนูโกโก้
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card h-100 menu-card">
+              <div class="menu-image-stage">
+                <img src="menu-image/ThaiTea.jpeg" alt="Creamy iced tea beverage" class="menu-image">
+              </div>
+              <div class="card-body d-flex flex-column text-center px-4 pb-4 pt-3">
+                <h3 class="name card-title">Tea</h3>
+                <p class="text card-text flex-grow-1">ชาชั้นดีช่วยดรอปสปีดปรับเข้าสู่โหมดสแตนด์บาย</p>
+                <a href="/menu.html?category=Tea" class="btn-gold mt-3 align-self-center">
+                  ดูเมนูชา
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="/menu.html" class="btn-outline-espresso">
+            <i class="fa-solid fa-list-ul"></i> ดูเมนูทั้งหมด (Coffee, Cocoa, Tea, Bakery &amp; Boosters)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-0">Testimonials</h2>
+        </div>
+
+        <div class="slider-container position-relative">
+          <div class="slider-wrapper swiper">
+            <ul class="testimonials-list swiper-wrapper list-unstyled mb-0">
+              <li class="testimonial swiper-slide">
+                <div class="testimonial-card h-100">
+                  <img src="images/Testimonials-cat1.jpg" alt="แพรว (ไอที ปี 3)" class="user-image">
+                  <h3 class="name">แพรว (ไอที ปี 3)</h3>
+                  <blockquote class="feedback mb-0">เป็นร้านประจำตอนใกล้เดดไลน์เลยค่ะ บรรยากาศในร้านช่วยให้มีสมาธิดีมาก</blockquote>
+                </div>
+              </li>
+              <li class="testimonial swiper-slide">
+                <div class="testimonial-card h-100">
+                  <img src="images/Testimonials-cat2.jpg" alt="มายด์ (สถาปัตย์ ปี 4)" class="user-image">
+                  <h3 class="name">มายด์ (สถาปัตย์ ปี 4)</h3>
+                  <blockquote class="feedback mb-0">โต๊ะกว้างนอนสบายมากค่ะ</blockquote>
+                </div>
+              </li>
+              <li class="testimonial swiper-slide">
+                <div class="testimonial-card h-100">
+                  <img src="images/Testimonials-cat3.jpg" alt="นนท์ (วิศวะไฟฟ้า ปี 2)" class="user-image">
+                  <h3 class="name">นนท์ (วิศวะไฟฟ้า ปี 2)</h3>
+                  <blockquote class="feedback mb-0">มีบริการจอเสริมกับโซนโต๊ะกว้างๆ ให้ด้วย โคตรดีย์</blockquote>
+                </div>
+              </li>
+              <li class="testimonial swiper-slide">
+                <div class="testimonial-card h-100">
+                  <img src="images/Testimonials-cat4.jpg" alt="ก้อง (วิศวะคอม ปี 3)" class="user-image">
+                  <h3 class="name">ก้อง (วิศวะคอม ปี 3)</h3>
+                  <blockquote class="feedback mb-0">กาแฟสเปคเทพของที่นี่แรงสะใจมากครับ คืนก่อนสอบผมนั่งเขียนโค้ดได้ยันหว่างไม่มีง่วง</blockquote>
+                </div>
+              </li>
+              <li class="testimonial swiper-slide">
+                <div class="testimonial-card h-100">
+                  <img src="images/Testimonials-dog1.jpg" alt="ป๊อป (วิศวะเครื่องกล ปี 4)" class="user-image">
+                  <h3 class="name">ป๊อป (วิศวะเครื่องกล ปี 4)</h3>
+                  <blockquote class="feedback mb-0">เน็ตในร้านแรงมากครับ มีปลั๊กไฟให้ด้วย ลุยต่อได้ยาวๆ</blockquote>
+                </div>
+              </li>
+            </ul>
+
+            <div class="swiper-pagination"></div>
+          </div>
+
+          <button type="button" class="swiper-slide-button swiper-button-prev" aria-label="Previous testimonial"></button>
+          <button type="button" class="swiper-slide-button swiper-button-next" aria-label="Next testimonial"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-0">Gallery</h2>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+          <div class="col">
+            <div class="gallery-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="images/gallery-barista.jpg" data-caption="Barista Craft &amp; Espresso Calibration">
+              <img src="images/gallery-barista.jpg" alt="Barista crafting specialty coffee" class="gallery-image">
+              <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="gallery-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="images/gallery-barista2.jpg" data-caption="Precision Pour &amp; Extraction">
+              <img src="images/gallery-barista2.jpg" alt="Barista pouring latte art" class="gallery-image">
+              <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="gallery-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="images/gallery-barista3.jpg" data-caption="Coffee Bar Station">
+              <img src="images/gallery-barista3.jpg" alt="ET Coffee espresso bar station" class="gallery-image">
+              <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="gallery-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="images/gallery-room.jpg" data-caption="Focus Co-Working Lounge">
+              <img src="images/gallery-room.jpg" alt="Modern café interior seating area" class="gallery-image">
+              <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="gallery-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="images/gallery-barista4.jpg" data-caption="Night-Shift Brew Crew">
+              <img src="images/gallery-barista4.jpg" alt="Barista preparing drinks" class="gallery-image">
+              <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="gallery-item" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="images/gallery-room2.jpg" data-caption="Study &amp; Project Zone">
+              <img src="images/gallery-room2.jpg" alt="Quiet café workspace room" class="gallery-image">
+              <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-0">Contact Us</h2>
+        </div>
+
+        <div class="row g-4 gx-lg-5 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="contact-panel h-100">
+              <ul class="contact-info-list list-unstyled mb-0">
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-solid fa-location-crosshairs"></i></span>
+                  <p class="mb-0">123 PIM, ET Coffee, Nonthaburi 11120</p>
+                </li>
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-regular fa-envelope"></i></span>
+                  <p class="mb-0">ETcoffee@gmail.com</p>
+                </li>
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-solid fa-phone"></i></span>
+                  <p class="mb-0">(123) 256-9643</p>
+                </li>
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-regular fa-clock"></i></span>
+                  <p class="mb-0">Monday - Friday: 6:30 AM - 5:00 PM</p>
+                </li>
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-regular fa-clock"></i></span>
+                  <p class="mb-0">Saturday: 12:00 PM - 00:00 AM</p>
+                </li>
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-regular fa-clock"></i></span>
+                  <p class="mb-0">Sunday: Closed</p>
+                </li>
+                <li class="contact-info">
+                  <span class="contact-icon"><i class="fa-solid fa-globe"></i></span>
+                  <p class="mb-0">www.ETcoffee.com</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="contact-form-card h-100">
+              <form id="contactForm" class="contact-form">
+                <div class="mb-3">
+                  <input type="text" placeholder="ชื่อของคุณ" class="form-control et-input" aria-label="Your name" required>
+                </div>
+                <div class="mb-3">
+                  <input type="email" placeholder="อีเมล" class="form-control et-input" aria-label="Your email" required>
+                </div>
+                <div class="mb-4">
+                  <textarea placeholder="ข้อความถึงร้าน" class="form-control et-input" rows="5" aria-label="Your message" required></textarea>
+                </div>
+                <button type="submit" class="btn-outline-espresso">
+                  ส่งข้อความ
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 py-2 text-center text-md-start">
+        <p class="mb-0">© 2026 ET Coffee</p>
+
+        <div class="d-flex gap-3">
+          <a href="#contact" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#contact" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#contact" class="social-link" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+
+        <p class="mb-0">
+          <a href="/menu.html" class="policy-link">Menu</a>
+          <span class="separator">&middot;</span>
+          <a href="/login.html" class="policy-link">Login</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Slide-over Cart Drawer -->
+  <div class="et-cart-overlay" id="cartOverlay"></div>
+  <aside class="et-cart-drawer" id="cartDrawer" aria-label="ตะกร้าสินค้า">
+    <div class="et-cart-header">
+      <h3><i class="fa-solid fa-basket-shopping text-gold me-2"></i>ตะกร้าสินค้า</h3>
+      <button type="button" class="btn-close shadow-none" id="closeCartBtn" aria-label="ปิดตะกร้า"></button>
+    </div>
+    <div class="et-cart-body" id="cartItems"></div>
+    <div class="et-cart-footer">
+      <div class="d-flex justify-content-between align-items-center mb-3 fw-bold fs-5">
+        <span>ยอดรวมทั้งหมด</span>
+        <span id="cartTotalPrice" class="text-gold">฿0</span>
+      </div>
+      <form id="cartCheckoutForm" class="d-grid gap-2">
+        <input type="text" id="checkoutCustomerName" class="form-control et-input" placeholder="ชื่อผู้รับ / ชื่อเล่น" required>
+        <div class="row g-2">
+          <div class="col-6">
+            <select id="checkoutOrderType" class="form-select et-input" aria-label="รูปแบบการรับสินค้า">
+              <option value="takeaway">รับกลับบ้าน</option>
+              <option value="dine-in">ทานที่ร้าน</option>
+              <option value="delivery">จัดส่ง</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <input type="text" id="checkoutLocation" class="form-control et-input" placeholder="เลขโต๊ะ / ที่อยู่">
+          </div>
+        </div>
+        <input type="tel" id="checkoutPhone" class="form-control et-input" placeholder="เบอร์ติดต่อ (ถ้ามี)">
+        <input type="text" id="checkoutNote" class="form-control et-input" placeholder="หมายเหตุ เช่น หวานน้อย ไม่รับหลอด">
+        <button type="submit" id="checkoutSubmitBtn" class="btn-gold w-100 mt-1">
+          ยืนยันการสั่งซื้อ
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Order Success Modal -->
+  <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content et-modal p-3 text-center">
+        <div class="modal-body">
+          <div class="fs-1 text-gold mb-2"><i class="fa-regular fa-circle-check"></i></div>
+          <h4 class="fw-bold mb-2">สั่งซื้อสำเร็จ</h4>
+          <p class="text-espresso-muted mb-3">
+            รหัสคำสั่งซื้อ <strong id="successOrderCode" class="text-espresso"></strong><br>
+            ยอดรวม <strong id="successOrderTotal" class="text-gold"></strong>
+          </p>
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn-outline-espresso" data-bs-dismiss="modal">ปิด</button>
+            <a href="/orders.html" class="btn-gold">ดูประวัติคำสั่งซื้อ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content et-modal">
+        <div class="modal-header border-cream">
+          <h5 class="modal-title" id="galleryModalLabel">Gallery Preview</h5>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-2 text-center">
+          <img id="galleryModalImage" src="" alt="Gallery preview" class="img-fluid rounded">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

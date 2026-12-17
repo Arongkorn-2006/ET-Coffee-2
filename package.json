@@ -1,0 +1,33 @@
+{
+  "name": "et-coffee-fullstack",
+  "version": "1.0.0",
+  "description": "ET Coffee full-stack ordering & admin system with Express, Mongoose, and MongoDB Atlas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed/runSeed.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "coffee",
+    "ecommerce",
+    "mongodb",
+    "mongoose",
+    "express"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0"
+  }
+}

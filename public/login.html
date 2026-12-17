@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ / สมัครสมาชิก | ET Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top et-navbar">
+      <div class="container">
+        <a href="/index.html" class="navbar-brand d-flex align-items-center gap-2">
+          <span class="brand-emblem"><i class="fa-solid fa-mug-hot"></i></span>
+          <span class="logo-text mb-0">ET COFFEE</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <a href="/menu.html" class="btn-cream">
+            <i class="fa-solid fa-mug-saucer"></i> ดูเมนู
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-shell">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <span class="brand-emblem mx-auto mb-2" style="width: 48px; height: 48px; font-size: 1.2rem;">
+          <i class="fa-solid fa-mug-hot"></i>
+        </span>
+        <h1 class="h4 fw-bold mb-1" style="font-family: var(--font-display);">ET COFFEE ACCOUNT</h1>
+        <p class="text-espresso-muted small mb-0">เข้าสู่ระบบเพื่อสั่งซื้อสินค้าหรือจัดการร้าน</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" id="tabLoginBtn" data-auth-tab="login">เข้าสู่ระบบ</button>
+        <button type="button" class="auth-tab-btn" id="tabRegisterBtn" data-auth-tab="register">สมัครสมาชิก</button>
+      </div>
+
+      <div id="authErrorAlert" class="alert py-2 px-3 small d-none mb-3" style="border: 1px solid var(--espresso); background-color: var(--cream-soft); color: var(--espresso);" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="d-grid gap-3">
+        <div>
+          <label for="loginEmail" class="form-label small fw-semibold">อีเมล</label>
+          <input type="email" id="loginEmail" class="form-control et-input" placeholder="name@example.com" required>
+        </div>
+        <div>
+          <label for="loginPassword" class="form-label small fw-semibold">รหัสผ่าน</label>
+          <input type="password" id="loginPassword" class="form-control et-input" placeholder="กรอกรหัสผ่าน" required>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-gold w-100 mt-1">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="d-grid gap-3 d-none">
+        <div>
+          <label for="regName" class="form-label small fw-semibold">ชื่อ - นามสกุล / ชื่อเล่น</label>
+          <input type="text" id="regName" class="form-control et-input" placeholder="เช่น ก้อง (วิศวะคอม)" required>
+        </div>
+        <div>
+          <label for="regEmail" class="form-label small fw-semibold">อีเมล</label>
+          <input type="email" id="regEmail" class="form-control et-input" placeholder="name@example.com" required>
+        </div>
+        <div>
+          <label for="regPhone" class="form-label small fw-semibold">เบอร์โทรศัพท์ (ไม่บังคับ)</label>
+          <input type="tel" id="regPhone" class="form-control et-input" placeholder="08x-xxx-xxxx">
+        </div>
+        <div>
+          <label for="regPassword" class="form-label small fw-semibold">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+          <input type="password" id="regPassword" class="form-control et-input" minlength="6" placeholder="••••••" required>
+        </div>
+        <div>
+          <label for="regConfirmPassword" class="form-label small fw-semibold">ยืนยันรหัสผ่าน</label>
+          <input type="password" id="regConfirmPassword" class="form-control et-input" minlength="6" placeholder="••••••" required>
+        </div>
+        <button type="submit" id="registerSubmitBtn" class="btn-gold w-100 mt-1">
+          สมัครสมาชิก
+        </button>
+      </form>
+
+      <!-- Demo Account Quick Fill -->
+      <div class="demo-box">
+        <p class="small fw-semibold mb-2 text-espresso">
+          <i class="fa-solid fa-key text-gold me-1"></i> บัญชีทดลองใช้งาน (Demo)
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn-cream flex-grow-1" id="fillCustomerDemoBtn" style="font-size: 0.82rem;">
+            ลูกค้า: customer@etcoffee.com
+          </button>
+          <button type="button" class="btn-outline-espresso flex-grow-1 py-1 px-2" id="fillAdminDemoBtn" style="font-size: 0.82rem;">
+            Admin: admin@etcoffee.com
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
