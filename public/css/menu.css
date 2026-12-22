@@ -142,6 +142,7 @@
 .product-img-wrap {
   position: relative;
   width: 100%;
+  height: 400px;
   aspect-ratio: 4 / 3;
   background-color: var(--white);
   border-bottom: 1px solid var(--cream);
