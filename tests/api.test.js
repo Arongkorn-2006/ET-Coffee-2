@@ -198,4 +198,131 @@ test("Customer can place an order, unavailable items are blocked, and Admin upda
     customerName: "โต๊ะ A4",
   });
   assert.equal(failOrderRes.status, 400);
+
+  // Restore p2 availability for subsequent tests
+  await adminAgent.put(`/api/products/${p2._id}`).send({ isAvailable: true });
+});
+
+test("Health check, API 404, product filtering, and auth edge cases", async () => {
+  const healthRes = await request(app).get("/api/health");
+  assert.equal(healthRes.status, 200);
+  assert.equal(healthRes.body.ok, true);
+  assert.equal(healthRes.body.database, "connected");
+
+  const notFoundRes = await request(app).get("/api/does-not-exist");
+  assert.equal(notFoundRes.status, 404);
+
+  const coffeeRes = await request(app).get("/api/products?category=Coffee");
+  assert.equal(coffeeRes.status, 200);
+  assert.ok(coffeeRes.body.products.length > 0);
+  assert.ok(coffeeRes.body.products.every((p) => p.category === "Coffee"));
+
+  const searchRes = await request(app).get(
+    `/api/products?search=${encodeURIComponent("มัทฉะ")}`
+  );
+  assert.equal(searchRes.status, 200);
+  assert.ok(searchRes.body.products.length >= 1);
+
+  // Duplicate email -> 409
+  const dupRes = await request(app).post("/api/auth/register").send({
+    name: "Dup User",
+    email: "customer@etcoffee.com",
+    password: "password123",
+  });
+  assert.equal(dupRes.status, 409);
+
+  // Wrong password -> 401
+  const wrongPwRes = await request(app).post("/api/auth/login").send({
+    email: "customer@etcoffee.com",
+    password: "wrong-password",
+  });
+  assert.equal(wrongPwRes.status, 401);
+
+  // Unauthenticated access to protected order routes -> 401
+  const unauthMyRes = await request(app).get("/api/orders/my");
+  assert.equal(unauthMyRes.status, 401);
+  const unauthCreateRes = await request(app).post("/api/orders").send({
+    items: [],
+  });
+  assert.equal(unauthCreateRes.status, 401);
+
+  // Customer cannot list all orders or update order status -> 403
+  const customerAgent = request.agent(app);
+  await customerAgent.post("/api/auth/login").send({
+    email: "customer@etcoffee.com",
+    password: "customer123",
+  });
+  const custAllOrdersRes = await customerAgent.get("/api/orders");
+  assert.equal(custAllOrdersRes.status, 403);
+  const custPatchRes = await customerAgent
+    .patch("/api/orders/507f1f77bcf86cd799439011/status")
+    .send({ status: "completed" });
+  assert.equal(custPatchRes.status, 403);
+
+  // Logout clears session
+  const logoutRes = await customerAgent.post("/api/auth/logout");
+  assert.equal(logoutRes.status, 200);
+  const afterLogoutMe = await customerAgent.get("/api/auth/me");
+  assert.equal(afterLogoutMe.body.user, null);
+});
+
+test("Sweetness levels (0%, 25%, 50%, 100%) are validated, kept separate per item, and normalized for Bakery", async () => {
+  assert.deepEqual(Order.SWEETNESS_LEVELS, ["0%", "25%", "50%", "100%"]);
+
+  const customerAgent = request.agent(app);
+  await customerAgent.post("/api/auth/login").send({
+    email: "customer@etcoffee.com",
+    password: "customer123",
+  });
+
+  const productsRes = await request(app).get("/api/products");
+  const drink = productsRes.body.products.find((p) => p.category === "Coffee");
+  const bakery = productsRes.body.products.find((p) => p.category === "Bakery");
+  assert.ok(drink && bakery);
+
+  // Same drink with 0%, 25%, 50%, and default (100%) + bakery item
+  const res = await customerAgent.post("/api/orders").send({
+    items: [
+      { productId: drink._id, quantity: 1, sweetness: "0%" },
+      { productId: drink._id, quantity: 1, sweetness: "25%" },
+      { productId: drink._id, quantity: 2, sweetness: "50%" },
+      { productId: drink._id, quantity: 1, sweetness: "50%" }, // merges with previous 50% -> 3
+      { productId: drink._id, quantity: 1 }, // omitted -> defaults to 100%
+      { productId: bakery._id, quantity: 1, sweetness: "50%" }, // Bakery -> normalized to ""
+    ],
+    customerName: "ทดสอบความหวาน",
+  });
+
+  assert.equal(res.status, 201);
+  const items = res.body.order.items;
+  assert.equal(items.length, 5);
+
+  const bySweet = new Map(
+    items
+      .filter((i) => i.product === drink._id)
+      .map((i) => [i.sweetness, i.quantity])
+  );
+  assert.equal(bySweet.get("0%"), 1);
+  assert.equal(bySweet.get("25%"), 1);
+  assert.equal(bySweet.get("50%"), 3);
+  assert.equal(bySweet.get("100%"), 1);
+
+  const bakeryItem = items.find((i) => i.product === bakery._id);
+  assert.equal(bakeryItem.sweetness, "");
+  assert.equal(res.body.order.totalAmount, drink.price * 6 + bakery.price);
+
+  // Invalid sweetness -> 400
+  const invalidSweetRes = await customerAgent.post("/api/orders").send({
+    items: [{ productId: drink._id, quantity: 1, sweetness: "75%" }],
+  });
+  assert.equal(invalidSweetRes.status, 400);
+
+  // Duplicate same productId + sweetness exceeding 99 -> 400
+  const overQtyRes = await customerAgent.post("/api/orders").send({
+    items: [
+      { productId: drink._id, quantity: 60, sweetness: "50%" },
+      { productId: drink._id, quantity: 50, sweetness: "50%" },
+    ],
+  });
+  assert.equal(overQtyRes.status, 400);
 });

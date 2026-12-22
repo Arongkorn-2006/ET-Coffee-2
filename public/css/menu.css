@@ -200,7 +200,7 @@
 .product-desc {
   font-size: 0.88rem;
   color: var(--espresso-soft);
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.85rem;
   flex-grow: 1;
 }
 

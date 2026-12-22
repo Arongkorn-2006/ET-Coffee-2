@@ -28,11 +28,16 @@ router.post("/", requireAuth, async (req, res, next) => {
         .json({ message: "กรุณาเลือกสินค้าอย่างน้อย 1 รายการ" });
     }
 
-    // Aggregate quantities by productId
-    const qtyMap = new Map();
+    // Parse items and validate productId, quantity, and sweetness
+    const parsedItems = [];
+    const productIdSet = new Set();
     for (const rawItem of items) {
       const productId = rawItem && rawItem.productId;
       const quantity = Number(rawItem && rawItem.quantity);
+      const rawSweetness =
+        rawItem && rawItem.sweetness !== undefined && rawItem.sweetness !== null
+          ? String(rawItem.sweetness).trim()
+          : "";
 
       if (!productId || !mongoose.Types.ObjectId.isValid(productId)) {
         return res
@@ -44,20 +49,26 @@ router.post("/", requireAuth, async (req, res, next) => {
           .status(400)
           .json({ message: "จำนวนสินค้าต่อรายการต้องอยู่ระหว่าง 1-99 ชิ้น" });
       }
+      if (rawSweetness && !Order.SWEETNESS_LEVELS.includes(rawSweetness)) {
+        return res.status(400).json({
+          message: "ระดับความหวานไม่ถูกต้อง (รองรับเฉพาะ 0%, 25%, 50%, 100%)",
+        });
+      }
 
       const key = String(productId);
-      qtyMap.set(key, (qtyMap.get(key) || 0) + quantity);
+      productIdSet.add(key);
+      parsedItems.push({ productId: key, quantity, rawSweetness });
     }
 
-    const productIds = Array.from(qtyMap.keys());
-    const dbProducts = await Product.find({ _id: { $in: productIds } });
+    const dbProducts = await Product.find({
+      _id: { $in: Array.from(productIdSet) },
+    });
     const productById = new Map(dbProducts.map((p) => [p._id.toString(), p]));
 
-    const orderItems = [];
-    let totalAmount = 0;
-
-    for (const [productId, quantity] of qtyMap.entries()) {
-      const product = productById.get(productId);
+    // Aggregate quantities by productId + sweetness (so different sweetness levels stay separate)
+    const itemMap = new Map();
+    for (const entry of parsedItems) {
+      const product = productById.get(entry.productId);
       if (!product) {
         return res
           .status(404)
@@ -69,11 +80,37 @@ router.post("/", requireAuth, async (req, res, next) => {
           .json({ message: `ขออภัย "${product.name}" สินค้าหมดชั่วคราว` });
       }
 
+      const isBakery = product.category === "Bakery";
+      const sweetness = isBakery ? "" : entry.rawSweetness || "100%";
+      const compositeKey = `${entry.productId}__${sweetness}`;
+      const existing = itemMap.get(compositeKey);
+      const nextQty = (existing ? existing.quantity : 0) + entry.quantity;
+      if (nextQty > 99) {
+        return res
+          .status(400)
+          .json({ message: "จำนวนสินค้าต่อรายการต้องอยู่ระหว่าง 1-99 ชิ้น" });
+      }
+      if (existing) {
+        existing.quantity = nextQty;
+      } else {
+        itemMap.set(compositeKey, {
+          product,
+          quantity: nextQty,
+          sweetness,
+        });
+      }
+    }
+
+    const orderItems = [];
+    let totalAmount = 0;
+
+    for (const { product, quantity, sweetness } of itemMap.values()) {
       orderItems.push({
         product: product._id,
         name: product.name,
         price: product.price,
         quantity,
+        sweetness,
         image: product.image,
       });
       totalAmount += product.price * quantity;

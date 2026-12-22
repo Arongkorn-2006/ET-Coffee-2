@@ -353,10 +353,141 @@ a {
 
 .et-cart-item {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
+  flex-direction: column;
+  gap: 0.55rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--cream);
+}
+
+.et-cart-item-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Sweetness Tick / Radio Buttons (shared across menu & cart drawer) */
+.sweetness-group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.85rem;
+}
+
+.sweetness-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--espresso-muted);
+  margin-bottom: 0.35rem;
+  padding: 0;
+  display: block;
+}
+
+.sweetness-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.sweetness-option {
+  position: relative;
+}
+
+.sweetness-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sweetness-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.32rem 0.35rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--cream);
+  background-color: var(--white);
+  color: var(--espresso-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sweetness-pill:hover {
+  border-color: var(--gold);
+  color: var(--espresso);
+}
+
+.sweetness-check {
+  display: none;
+  font-size: 0.65rem;
+}
+
+.sweetness-radio:checked + .sweetness-pill {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--white);
+}
+
+.sweetness-radio:checked + .sweetness-pill .sweetness-check {
+  display: inline-flex;
+  color: var(--gold);
+}
+
+.sweetness-radio:focus-visible + .sweetness-pill {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sweetness-radio:disabled + .sweetness-pill {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.et-cart-sweetness {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 62px;
+}
+
+.et-cart-sweetness-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--espresso-muted);
+  white-space: nowrap;
+}
+
+.et-cart-sweetness-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.sweetness-pill-sm {
+  padding: 0.2rem 0.25rem;
+  font-size: 0.7rem;
+}
+
+.sweetness-pill-sm .sweetness-check {
+  font-size: 0.58rem;
+}
+
+.sweetness-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background-color: var(--cream-soft);
+  border: 1px solid var(--cream);
+  color: var(--espresso-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .et-cart-item-img {

@@ -161,8 +161,13 @@
       ordersTbody.innerHTML = orders
         .map((order) => {
           const itemsSummary = (order.items || [])
-            .map((it) => `${escapeHtml(it.name)} x${it.quantity}`)
-            .join(", ");
+            .map((it) => {
+              const sweetTag = it.sweetness
+                ? `<span class="sweetness-badge">หวาน ${escapeHtml(it.sweetness)}</span>`
+                : "";
+              return `${escapeHtml(it.name)}${sweetTag} x${it.quantity}`;
+            })
+            .join("<br>");
           const typeLabel = ORDER_TYPE_LABELS[order.orderType] || order.orderType;
           const userEmail = order.user?.email ? ` (${escapeHtml(order.user.email)})` : "";
 

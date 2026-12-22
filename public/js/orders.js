@@ -60,7 +60,11 @@
                   .map(
                     (item) => `
                   <div class="order-item-row">
-                    <span>${escapeHtml(item.name)} <span class="text-espresso-muted">x ${item.quantity}</span></span>
+                    <span>
+                      ${escapeHtml(item.name)}
+                      ${item.sweetness ? `<span class="sweetness-badge">หวาน ${escapeHtml(item.sweetness)}</span>` : ""}
+                      <span class="text-espresso-muted">x ${item.quantity}</span>
+                    </span>
                     <span class="fw-semibold">${formatPrice(item.price * item.quantity)}</span>
                   </div>
                 `

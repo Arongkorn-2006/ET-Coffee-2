@@ -15,6 +15,19 @@
     delivery: "จัดส่ง",
   };
 
+  const SWEETNESS_LEVELS = ["0%", "25%", "50%", "100%"];
+  const NON_DRINK_CATEGORIES = new Set(["Bakery"]);
+
+  function isDrinkItem(item) {
+    if (!item) return false;
+    if (item.category) return !NON_DRINK_CATEGORIES.has(item.category);
+    return Boolean(item.sweetness);
+  }
+
+  function getCartItemKey(item) {
+    return `${item.productId}__${item.sweetness || ""}`;
+  }
+
   let currentUser = null;
   let authLoaded = false;
   const authListeners = [];
@@ -109,46 +122,109 @@
     renderCartUI();
   }
 
-  function addToCart(product, quantity = 1) {
+  function addToCart(product, quantity = 1, sweetness = "") {
     if (!product || !product._id) return;
     if (product.isAvailable === false) {
       showToast("ขออภัย สินค้านี้หมดชั่วคราว", true);
       return;
     }
 
+    const isDrink = !NON_DRINK_CATEGORIES.has(product.category);
+    const normalizedSweetness = isDrink
+      ? SWEETNESS_LEVELS.includes(sweetness)
+        ? sweetness
+        : "100%"
+      : "";
+
     const cart = getCart();
-    const existing = cart.find((item) => item.productId === product._id);
+    const targetKey = getCartItemKey({
+      productId: product._id,
+      sweetness: normalizedSweetness,
+    });
+    const existing = cart.find((item) => getCartItemKey(item) === targetKey);
     if (existing) {
-      existing.quantity += quantity;
+      const nextQty = existing.quantity + quantity;
+      if (nextQty > 99) {
+        existing.quantity = 99;
+        saveCart(cart);
+        showToast("จำนวนสินค้าสูงสุด 99 ชิ้นต่อรายการ", true);
+        return;
+      }
+      existing.quantity = nextQty;
       existing.price = product.price;
       existing.name = product.name;
       existing.image = product.image;
+      existing.category = product.category;
+      existing.sweetness = normalizedSweetness;
     } else {
       cart.push({
         productId: product._id,
         name: product.name,
         price: product.price,
+        category: product.category || "",
+        sweetness: normalizedSweetness,
         image: product.image || "menu-image/Coffee-Logo.jpeg",
-        quantity,
+        quantity: Math.min(99, Math.max(1, quantity)),
       });
     }
     saveCart(cart);
-    showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว`);
+    const sweetSuffix = normalizedSweetness
+      ? ` (หวาน ${normalizedSweetness})`
+      : "";
+    showToast(`เพิ่ม "${product.name}${sweetSuffix}" ลงตะกร้าแล้ว`);
   }
 
-  function updateCartQty(productId, delta) {
+  function updateCartSweetness(cartKey, newSweetness) {
+    if (!SWEETNESS_LEVELS.includes(newSweetness)) return;
     const cart = getCart();
-    const idx = cart.findIndex((item) => item.productId === productId);
+    const idx = cart.findIndex((item) => getCartItemKey(item) === cartKey);
     if (idx === -1) return;
-    cart[idx].quantity += delta;
+
+    const item = cart[idx];
+    if (!isDrinkItem(item) || item.sweetness === newSweetness) return;
+
+    const targetKey = getCartItemKey({
+      productId: item.productId,
+      sweetness: newSweetness,
+    });
+    const existingIdx = cart.findIndex(
+      (c, i) => i !== idx && getCartItemKey(c) === targetKey
+    );
+
+    if (existingIdx !== -1) {
+      cart[existingIdx].quantity = Math.min(
+        99,
+        cart[existingIdx].quantity + item.quantity
+      );
+      cart.splice(idx, 1);
+    } else {
+      item.sweetness = newSweetness;
+    }
+    saveCart(cart);
+  }
+
+  function updateCartQty(cartKey, delta) {
+    const cart = getCart();
+    const idx = cart.findIndex(
+      (item) => getCartItemKey(item) === cartKey || item.productId === cartKey
+    );
+    if (idx === -1) return;
+    const nextQty = cart[idx].quantity + delta;
+    if (nextQty > 99) {
+      showToast("จำนวนสินค้าสูงสุด 99 ชิ้นต่อรายการ", true);
+      return;
+    }
+    cart[idx].quantity = nextQty;
     if (cart[idx].quantity <= 0) {
       cart.splice(idx, 1);
     }
     saveCart(cart);
   }
 
-  function removeFromCart(productId) {
-    const cart = getCart().filter((item) => item.productId !== productId);
+  function removeFromCart(cartKey) {
+    const cart = getCart().filter(
+      (item) => getCartItemKey(item) !== cartKey && item.productId !== cartKey
+    );
     saveCart(cart);
   }
 
@@ -213,25 +289,65 @@
     }
 
     cartItemsEl.innerHTML = cart
-      .map(
-        (item) => `
-        <div class="et-cart-item" data-cart-item-id="${escapeHtml(item.productId)}">
-          <img src="${escapeHtml(item.image || "menu-image/Coffee-Logo.jpeg")}" alt="${escapeHtml(item.name)}" class="et-cart-item-img">
-          <div class="et-cart-item-info">
-            <h4 class="text-truncate">${escapeHtml(item.name)}</h4>
-            <div class="et-cart-item-price">${formatPrice(item.price * item.quantity)} <span class="text-espresso-muted fw-normal">(${formatPrice(item.price)} x ${item.quantity})</span></div>
+      .map((item) => {
+        const cartKey = getCartItemKey(item);
+        const showSweetness = isDrinkItem(item);
+        const currentSweetness = showSweetness
+          ? item.sweetness || "100%"
+          : "";
+        const sweetnessHtml = showSweetness
+          ? `
+            <div class="et-cart-sweetness" role="radiogroup" aria-label="ระดับความหวาน ${escapeHtml(item.name)}">
+              <span class="et-cart-sweetness-label">ความหวาน:</span>
+              <div class="et-cart-sweetness-options">
+                ${SWEETNESS_LEVELS.map((level) => {
+                  const radioName = `cart-sweet-${cartKey}`;
+                  const radioId = `${radioName}-${level.replace("%", "")}`;
+                  const checked = currentSweetness === level;
+                  return `
+                    <div class="sweetness-option">
+                      <input
+                        type="radio"
+                        class="sweetness-radio"
+                        name="${escapeHtml(radioName)}"
+                        id="${escapeHtml(radioId)}"
+                        value="${escapeHtml(level)}"
+                        data-sweetness-key="${escapeHtml(cartKey)}"
+                        ${checked ? "checked" : ""}
+                      >
+                      <label class="sweetness-pill sweetness-pill-sm" for="${escapeHtml(radioId)}">
+                        <span class="sweetness-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        <span>${escapeHtml(level)}</span>
+                      </label>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+        <div class="et-cart-item" data-cart-item-key="${escapeHtml(cartKey)}">
+          <div class="et-cart-item-main">
+            <img src="${escapeHtml(item.image || "menu-image/Coffee-Logo.jpeg")}" alt="${escapeHtml(item.name)}" class="et-cart-item-img">
+            <div class="et-cart-item-info">
+              <h4 class="text-truncate">${escapeHtml(item.name)}</h4>
+              <div class="et-cart-item-price">${formatPrice(item.price * item.quantity)} <span class="text-espresso-muted fw-normal">(${formatPrice(item.price)} x ${item.quantity})</span></div>
+            </div>
+            <div class="et-qty-controls">
+              <button type="button" class="et-qty-btn" data-qty-action="dec" data-key="${escapeHtml(cartKey)}" aria-label="ลดจำนวน">-</button>
+              <span class="px-1 fw-semibold">${item.quantity}</span>
+              <button type="button" class="et-qty-btn" data-qty-action="inc" data-key="${escapeHtml(cartKey)}" aria-label="เพิ่มจำนวน">+</button>
+              <button type="button" class="et-remove-btn" data-qty-action="remove" data-key="${escapeHtml(cartKey)}" aria-label="ลบสินค้า">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
           </div>
-          <div class="et-qty-controls">
-            <button type="button" class="et-qty-btn" data-qty-action="dec" data-id="${escapeHtml(item.productId)}" aria-label="ลดจำนวน">-</button>
-            <span class="px-1 fw-semibold">${item.quantity}</span>
-            <button type="button" class="et-qty-btn" data-qty-action="inc" data-id="${escapeHtml(item.productId)}" aria-label="เพิ่มจำนวน">+</button>
-            <button type="button" class="et-remove-btn" data-qty-action="remove" data-id="${escapeHtml(item.productId)}" aria-label="ลบสินค้า">
-              <i class="fa-solid fa-trash-can"></i>
-            </button>
-          </div>
+          ${sweetnessHtml}
         </div>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
@@ -241,11 +357,18 @@
       cartItemsEl.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-qty-action]");
         if (!btn) return;
-        const id = btn.getAttribute("data-id");
+        const key = btn.getAttribute("data-key");
         const action = btn.getAttribute("data-qty-action");
-        if (action === "inc") updateCartQty(id, 1);
-        if (action === "dec") updateCartQty(id, -1);
-        if (action === "remove") removeFromCart(id);
+        if (action === "inc") updateCartQty(key, 1);
+        if (action === "dec") updateCartQty(key, -1);
+        if (action === "remove") removeFromCart(key);
+      });
+
+      cartItemsEl.addEventListener("change", (e) => {
+        const radio = e.target.closest("[data-sweetness-key]");
+        if (!radio) return;
+        const key = radio.getAttribute("data-sweetness-key");
+        updateCartSweetness(key, radio.value);
       });
     }
 
@@ -289,7 +412,11 @@
           const data = await apiFetch("/api/orders", {
             method: "POST",
             body: {
-              items: cart.map((c) => ({ productId: c.productId, quantity: c.quantity })),
+              items: cart.map((c) => ({
+                productId: c.productId,
+                quantity: c.quantity,
+                sweetness: isDrinkItem(c) ? c.sweetness || "100%" : "",
+              })),
               customerName: customerName || currentUser.name,
               phone: phone || currentUser.phone || "",
               orderType,
@@ -425,6 +552,8 @@
   window.ETCoffee = {
     STATUS_LABELS,
     ORDER_TYPE_LABELS,
+    SWEETNESS_LEVELS,
+    NON_DRINK_CATEGORIES,
     escapeHtml,
     formatPrice,
     formatDate,
@@ -433,6 +562,7 @@
     getCart,
     addToCart,
     updateCartQty,
+    updateCartSweetness,
     removeFromCart,
     clearCart,
     openCartDrawer,

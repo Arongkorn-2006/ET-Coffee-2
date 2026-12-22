@@ -34,6 +34,50 @@
     });
   }
 
+  function renderSweetnessPicker(item, soldOut) {
+    const { SWEETNESS_LEVELS, NON_DRINK_CATEGORIES, escapeHtml } =
+      window.ETCoffee;
+    if (NON_DRINK_CATEGORIES.has(item.category)) return "";
+
+    const groupName = `sweetness-${item._id}`;
+    return `
+      <fieldset class="sweetness-group" ${soldOut ? "disabled" : ""}>
+        <legend class="sweetness-label">ระดับความหวาน</legend>
+        <div class="sweetness-options">
+          ${SWEETNESS_LEVELS.map((level) => {
+            const inputId = `${groupName}-${level.replace("%", "")}`;
+            const isChecked = level === "100%";
+            return `
+              <div class="sweetness-option">
+                <input
+                  type="radio"
+                  class="sweetness-radio"
+                  name="${escapeHtml(groupName)}"
+                  id="${escapeHtml(inputId)}"
+                  value="${escapeHtml(level)}"
+                  ${isChecked ? "checked" : ""}
+                  ${soldOut ? "disabled" : ""}
+                >
+                <label class="sweetness-pill" for="${escapeHtml(inputId)}">
+                  <span class="sweetness-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                  <span>${escapeHtml(level)}</span>
+                </label>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </fieldset>
+    `;
+  }
+
+  function getSelectedSweetness(cardEl, product) {
+    if (!product || window.ETCoffee.NON_DRINK_CATEGORIES.has(product.category)) {
+      return "";
+    }
+    const checked = cardEl?.querySelector(".sweetness-radio:checked");
+    return checked ? checked.value : "100%";
+  }
+
   function renderProducts() {
     const { escapeHtml, formatPrice } = window.ETCoffee;
     if (!menuContainer) return;
@@ -90,6 +134,7 @@
                           <span class="product-price">${formatPrice(item.price)}</span>
                         </div>
                         <p class="product-desc">${escapeHtml(item.description || "")}</p>
+                        ${renderSweetnessPicker(item, soldOut)}
                         <div class="product-actions">
                           <button type="button" class="btn-card-order" data-order-id="${escapeHtml(item._id)}" ${soldOut ? "disabled" : ""}>
                             สั่งซื้อทันที
@@ -152,7 +197,13 @@
       if (addBtn) {
         const id = addBtn.getAttribute("data-add-id");
         const product = allProducts.find((p) => p._id === id);
-        if (product) window.ETCoffee.addToCart(product, 1);
+        if (product) {
+          const sweetness = getSelectedSweetness(
+            addBtn.closest(".product-card"),
+            product
+          );
+          window.ETCoffee.addToCart(product, 1, sweetness);
+        }
         return;
       }
 
@@ -161,7 +212,11 @@
         const id = orderBtn.getAttribute("data-order-id");
         const product = allProducts.find((p) => p._id === id);
         if (product) {
-          window.ETCoffee.addToCart(product, 1);
+          const sweetness = getSelectedSweetness(
+            orderBtn.closest(".product-card"),
+            product
+          );
+          window.ETCoffee.addToCart(product, 1, sweetness);
           window.ETCoffee.openCartDrawer();
         }
       }

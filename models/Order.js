@@ -10,6 +10,8 @@ const ORDER_STATUSES = [
 
 const ORDER_TYPES = ["takeaway", "dine-in", "delivery"];
 
+const SWEETNESS_LEVELS = ["0%", "25%", "50%", "100%"];
+
 const orderItemSchema = new mongoose.Schema(
   {
     product: {
@@ -31,6 +33,15 @@ const orderItemSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: [1, "จำนวนสินค้าต้องอย่างน้อย 1 ชิ้น"],
+    },
+    sweetness: {
+      type: String,
+      enum: {
+        values: ["", ...SWEETNESS_LEVELS],
+        message: "ระดับความหวานไม่ถูกต้อง (รองรับเฉพาะ 0%, 25%, 50%, 100%)",
+      },
+      default: "",
+      trim: true,
     },
     image: {
       type: String,
@@ -123,5 +134,6 @@ orderSchema.set("toJSON", {
 const Order = mongoose.model("Order", orderSchema, "order");
 Order.STATUSES = ORDER_STATUSES;
 Order.TYPES = ORDER_TYPES;
+Order.SWEETNESS_LEVELS = SWEETNESS_LEVELS;
 
 module.exports = Order;
